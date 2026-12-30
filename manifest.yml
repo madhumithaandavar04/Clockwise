@@ -1,0 +1,46 @@
+modules:
+  # jira:issuePanel (the per-ticket timer panel) is hidden for now — uncomment to bring it back.
+  # jira:issuePanel:
+  #   - key: timer-panel
+  #     title: ClockWise
+  #     icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  #     resource: app-ui
+  #     resolver:
+  #       function: resolver
+  jira:projectPage:
+    - key: timesheet-page
+      title: ClockWise Timesheet
+      resource: app-ui
+      resolver:
+        function: resolver
+  jira:adminPage:
+    - key: settings-page
+      title: ClockWise settings
+      resource: app-ui
+      resolver:
+        function: resolver
+  trigger:
+    - key: status-change
+      function: auto-timer
+      events:
+        - avi:jira:updated:issue
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: auto-timer
+      handler: index.autoTimer
+resources:
+  - key: app-ui
+    path: static/app/dist
+app:
+  id: ari:cloud:ecosystem::app/edde30c5-35ab-43b2-9a09-b39186f863d1
+  runtime:
+    name: nodejs22.x
+permissions:
+  scopes:
+    read:jira-work:
+      allowImpersonation: true
+    write:jira-work:
+      allowImpersonation: true
+    read:jira-user: {}
+    storage:app: {}
